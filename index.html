@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Só por hoje</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0f1e">
+<meta name="description" content="Apoio motivacional para pessoas em recuperação da dependência química.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Só por hoje">
+<link rel="apple-touch-icon" href="192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg: #0a0f1e;
+  --surface: #111827;
+  --surface2: #1a2236;
+  --border: rgba(255,255,255,0.07);
+  --accent: #3b82f6;
+  --accent2: #06b6d4;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --red: #ef4444;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --radius: 16px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* Background ambient */
+body::before{
+  content:'';
+  position:fixed;
+  top:-30%;left:-20%;
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(59,130,246,0.08),transparent 70%);
+  pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';
+  position:fixed;
+  bottom:-20%;right:-20%;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(6,182,212,0.06),transparent 70%);
+  pointer-events:none;z-index:0;
+}
+
+.app{
+  position:relative;z-index:1;
+  max-width:480px;
+  margin:0 auto;
+  padding:20px 16px 100px;
+}
+
+/* Header */
+.header{
+  text-align:center;
+  padding:24px 0 20px;
+}
+.header-tagline{
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--accent2);
+  margin-bottom:8px;
+}
+.header h1{
+  font-family:'DM Serif Display',serif;
+  font-size:32px;
+  font-weight:400;
+  color:var(--text);
+  line-height:1.1;
+}
+.header h1 span{
+  font-style:italic;
+  color:var(--accent);
+}
+
+/* Frase do dia */
+.frase-card{
+  background:linear-gradient(135deg,rgba(59,130,246,0.12),rgba(6,182,212,0.06));
+  border:1px solid rgba(59,130,246,0.2);
+  border-radius:var(--radius);
+  padding:16px 20px;
+  margin-bottom:20px;
+  position:relative;
+  overflow:hidden;
+}
+.frase-card::before{
+  content:'"';
+  position:absolute;
+  top:-10px;left:12px;
+  font-size:80px;
+  font-family:'DM Serif Display',serif;
+  color:rgba(59,130,246,0.15);
+  line-height:1;
+}
+.frase-label{
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--accent2);
+  margin-bottom:6px;
+}
+#fraseDia{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;
+  font-size:17px;
+  color:var(--text);
+  line-height:1.5;
+}
+
+/* Contador principal */
+.contador-section{
+  text-align:center;
+  padding:28px 20px;
+  background:var(--surface);
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  margin-bottom:20px;
+  position:relative;
+  overflow:hidden;
+}
+.contador-section::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:0 0 var(--radius) var(--radius);
+}
+.nome-display{
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:4px;
+  letter-spacing:0.5px;
+}
+#contador{
+  font-family:'DM Serif Display',serif;
+  font-size:86px;
+  font-weight:400;
+  line-height:1;
+  background:linear-gradient(135deg,#fff,var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin:8px 0;
+  transition:all 0.4s ease;
+}
+.contador-label{
+  font-size:13px;
+  color:var(--muted);
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.stats-detail{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  margin-top:16px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+}
+.stat-item{
+  text-align:center;
+}
+.stat-num{
+  font-size:22px;
+  font-weight:600;
+  color:var(--text);
+}
+.stat-label{
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:0.5px;
+}
+
+/* Progresso próxima meta */
+.proxima-meta{
+  background:var(--surface);
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  padding:14px 16px;
+  margin-bottom:20px;
+  display:none;
+}
+.proxima-meta.visible{display:block;}
+.meta-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+.meta-texto{font-size:13px;color:var(--muted);}
+.meta-dias{font-size:13px;font-weight:600;color:var(--accent2);}
+.progress-bar{
+  height:6px;
+  background:rgba(255,255,255,0.08);
+  border-radius:99px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:99px;
+  transition:width 1s ease;
+}
+
+/* Formulário */
+.form-card{
+  background:var(--surface);
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  padding:20px;
+  margin-bottom:20px;
+}
+.form-card h3{
+  font-size:13px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:16px;
+}
+.input-group{
+  margin-bottom:12px;
+}
+.input-group label{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:6px;
+  letter-spacing:0.5px;
+}
+input[type=text]{
+  width:100%;
+  padding:12px 14px;
+  font-size:15px;
+  font-family:'DM Sans',sans-serif;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--text);
+  outline:none;
+  transition:border-color 0.2s;
+}
+input[type=text]:focus{
+  border-color:var(--accent);
+  background:rgba(59,130,246,0.06);
+}
+input[type=text]::placeholder{color:rgba(148,163,184,0.4);}
+
+.btn{
+  width:100%;
+  padding:13px;
+  font-size:15px;
+  font-family:'DM Sans',sans-serif;
+  font-weight:500;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  transition:all 0.2s;
+  margin-top:8px;
+  letter-spacing:0.3px;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),#2563eb);
+  color:#fff;
+}
+.btn-primary:hover{opacity:0.9;transform:translateY(-1px);}
+.btn-secondary{
+  background:rgba(255,255,255,0.06);
+  color:var(--muted);
+  border:1px solid var(--border);
+}
+.btn-secondary:hover{background:rgba(255,255,255,0.1);color:var(--text);}
+.btn-frase{
+  background:rgba(6,182,212,0.1);
+  color:var(--accent2);
+  border:1px solid rgba(6,182,212,0.2);
+}
+.btn-frase:hover{background:rgba(6,182,212,0.18);}
+
+/* Botão PRECISO DE AJUDA */
+.btn-ajuda{
+  width:100%;
+  padding:16px;
+  font-size:16px;
+  font-family:'DM Sans',sans-serif;
+  font-weight:600;
+  background:linear-gradient(135deg,#dc2626,#991b1b);
+  color:#fff;
+  border:none;
+  border-radius:var(--radius);
+  cursor:pointer;
+  margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  animation:pulseBtn 2.5s ease-in-out infinite;
+  letter-spacing:0.3px;
+}
+@keyframes pulseBtn{
+  0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0.3);}
+  50%{box-shadow:0 0 0 8px rgba(220,38,38,0);}
+}
+.btn-ajuda:hover{opacity:0.9;}
+
+/* Modal de ajuda */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(6px);
+  z-index:100;
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  padding:16px;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--surface);
+  border-radius:20px 20px 16px 16px;
+  border:1px solid var(--border);
+  padding:28px 20px 24px;
+  width:100%;
+  max-width:480px;
+  animation:slideUp 0.3s ease;
+}
+@keyframes slideUp{
+  from{transform:translateY(60px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+.modal h2{
+  font-family:'DM Serif Display',serif;
+  font-size:24px;
+  margin-bottom:6px;
+  color:var(--text);
+}
+.modal .modal-sub{
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:20px;
+  line-height:1.5;
+}
+.contato-item{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 16px;
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.contato-icon{
+  font-size:24px;
+  width:36px;text-align:center;
+  flex-shrink:0;
+}
+.contato-info{flex:1;}
+.contato-nome{font-size:14px;font-weight:500;color:var(--text);}
+.contato-detalhe{font-size:12px;color:var(--muted);}
+.contato-num{
+  font-size:16px;
+  font-weight:600;
+  color:var(--accent2);
+  white-space:nowrap;
+}
+.btn-fechar{
+  width:100%;padding:12px;
+  background:rgba(255,255,255,0.06);
+  color:var(--muted);
+  border:1px solid var(--border);
+  border-radius:10px;
+  font-size:14px;
+  font-family:'DM Sans',sans-serif;
+  cursor:pointer;
+  margin-top:16px;
+}
+
+/* Conquistas */
+.conquistas-card{
+  background:var(--surface);
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  padding:20px;
+  margin-bottom:20px;
+}
+.conquistas-card h3{
+  font-size:13px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:16px;
+}
+.medalhas-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.medalha{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 6px;
+  text-align:center;
+  transition:all 0.3s;
+}
+.medalha .m-icon{font-size:22px;display:block;margin-bottom:4px;filter:grayscale(1);opacity:0.35;}
+.medalha .m-texto{font-size:10px;color:var(--muted);line-height:1.3;}
+.medalha.ok{
+  background:rgba(16,185,129,0.1);
+  border-color:rgba(16,185,129,0.3);
+}
+.medalha.ok .m-icon{filter:none;opacity:1;}
+.medalha.ok .m-texto{color:var(--green);}
+.medalha.nova{
+  background:rgba(245,158,11,0.15);
+  border-color:rgba(245,158,11,0.4);
+  animation:popMedalha 0.6s ease;
+}
+.medalha.nova .m-icon{filter:none;opacity:1;}
+.medalha.nova .m-texto{color:var(--gold);}
+@keyframes popMedalha{
+  0%{transform:scale(0.5);opacity:0;}
+  70%{transform:scale(1.1);}
+  100%{transform:scale(1);opacity:1;}
+}
+
+/* Histórico */
+.historico-card{
+  background:var(--surface);
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  padding:20px;
+  margin-bottom:20px;
+  display:none;
+}
+.historico-card.visible{display:block;}
+.historico-card h3{
+  font-size:13px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:14px;
+}
+.hist-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 0;
+  border-bottom:1px solid var(--border);
+}
+.hist-item:last-child{border-bottom:none;}
+.hist-nome{font-size:14px;color:var(--text);}
+.hist-badge{
+  font-size:12px;
+  font-weight:600;
+  color:var(--accent2);
+  background:rgba(6,182,212,0.1);
+  padding:4px 10px;
+  border-radius:20px;
+  border:1px solid rgba(6,182,212,0.2);
+}
+
+/* Toast popup */
+.toast{
+  position:fixed;
+  top:20px;left:50%;
+  transform:translateX(-50%) translateY(-80px);
+  background:var(--green);
+  color:#000;
+  padding:12px 20px;
+  border-radius:50px;
+  font-weight:600;
+  font-size:14px;
+  z-index:200;
+  transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  white-space:nowrap;
+  max-width:90vw;
+  text-align:center;
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.gold{background:var(--gold);}
+
+/* Bottom nav */
+.bottom-nav{
+  position:fixed;
+  bottom:0;left:0;right:0;
+  background:rgba(10,15,30,0.95);
+  backdrop-filter:blur(12px);
+  border-top:1px solid var(--border);
+  display:flex;
+  z-index:50;
+}
+.nav-btn{
+  flex:1;
+  padding:12px 4px 14px;
+  background:none;
+  border:none;
+  color:var(--muted);
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  font-size:10px;
+  font-family:'DM Sans',sans-serif;
+  letter-spacing:0.3px;
+  transition:color 0.2s;
+}
+.nav-btn.active{color:var(--accent);}
+.nav-btn svg{width:22px;height:22px;}
+
+/* Sections */
+.section{display:none;}
+.section.active{display:block;}
+
+/* Diário emocional */
+.humor-section{margin-bottom:20px;}
+.humor-section h3{
+  font-size:13px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:14px;
+}
+.humor-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+  margin-bottom:16px;
+}
+.humor-btn{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 4px;
+  text-align:center;
+  cursor:pointer;
+  transition:all 0.2s;
+  font-size:22px;
+  display:block;
+}
+.humor-btn span{display:block;font-size:10px;color:var(--muted);margin-top:4px;}
+.humor-btn.selected{
+  border-color:var(--accent);
+  background:rgba(59,130,246,0.12);
+}
+.registro-item{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.reg-emoji{font-size:24px;}
+.reg-info{flex:1;}
+.reg-data{font-size:11px;color:var(--muted);}
+.reg-nota{font-size:13px;color:var(--text);margin-top:2px;}
+
+/* Frases motivacionais página */
+.frase-motivacional-card{
+  background:var(--surface);
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  padding:28px 24px;
+  margin-bottom:16px;
+  text-align:center;
+  min-height:180px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.frase-motivacional-card::before{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(59,130,246,0.04),rgba(6,182,212,0.04));
+}
+.frase-grande{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;
+  font-size:22px;
+  line-height:1.5;
+  color:var(--text);
+  position:relative;
+}
+.frase-cat{
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--accent2);
+  margin-top:16px;
+  position:relative;
+}
+
+/* Animação entrada seção */
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(16px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.section.active > *{
+  animation:fadeInUp 0.35s ease both;
+}
+.section.active > *:nth-child(2){animation-delay:0.05s;}
+.section.active > *:nth-child(3){animation-delay:0.1s;}
+.section.active > *:nth-child(4){animation-delay:0.15s;}
+
+/* Separador de seção */
+.section-title{
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding:0 4px;
+  margin-bottom:16px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.section-title::after{
+  content:'';flex:1;
+  height:1px;
+  background:var(--border);
+}
+
+/* Info acadêmica (acessibilidade info) */
+.info-card{
+  background:rgba(6,182,212,0.06);
+  border:1px solid rgba(6,182,212,0.15);
+  border-radius:var(--radius);
+  padding:16px;
+  margin-bottom:16px;
+}
+.info-card h4{font-size:14px;font-weight:500;color:var(--accent2);margin-bottom:6px;}
+.info-card p{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* Versão offline badge */
+.offline-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;color:var(--green);
+  background:rgba(16,185,129,0.1);
+  padding:4px 10px;
+  border-radius:20px;
+  border:1px solid rgba(16,185,129,0.2);
+  margin:0 auto 20px;
+}
+.offline-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s ease infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+</style>
+</head>
+<body>
+
+<!-- Toast notification -->
+<div id="toast" class="toast"></div>
+
+<!-- Modal de ajuda -->
+<div id="modalAjuda" class="modal-overlay">
+  <div class="modal">
+    <h2>💙 Preciso de ajuda</h2>
+    <p class="modal-sub">Você não está sozinho. Entre em contato agora com um serviço de apoio. É gratuito e confidencial.</p>
+
+    <div class="contato-item">
+      <div class="contato-icon">📞</div>
+      <div class="contato-info">
+        <div class="contato-nome">CVV — Centro de Valorização da Vida</div>
+        <div class="contato-detalhe">24h por dia, 7 dias por semana</div>
+      </div>
+      <div class="contato-num" onclick="ligar('188')">188</div>
+    </div>
+
+    <div class="contato-item">
+      <div class="contato-icon">🏥</div>
+      <div class="contato-info">
+        <div class="contato-nome">CAPS AD — Centro de Atenção Psicossocial</div>
+        <div class="contato-detalhe">Busque o CAPS mais próximo pelo CNES</div>
+      </div>
+      <div class="contato-num">CAPS</div>
+    </div>
+
+    <div class="contato-item">
+      <div class="contato-icon">🚑</div>
+      <div class="contato-info">
+        <div class="contato-nome">SAMU</div>
+        <div class="contato-detalhe">Urgência médica — 24h</div>
+      </div>
+      <div class="contato-num" onclick="ligar('192')">192</div>
+    </div>
+
+    <div class="contato-item">
+      <div class="contato-icon">🤝</div>
+      <div class="contato-info">
+        <div class="contato-nome">Narcóticos Anônimos (NA)</div>
+        <div class="contato-detalhe">Grupos de apoio em todo o Brasil</div>
+      </div>
+      <div class="contato-num">na.org.br</div>
+    </div>
+
+    <button class="btn-fechar" onclick="fecharModal()">Fechar</button>
+  </div>
+</div>
+
+<!-- App principal -->
+<div class="app">
+
+  <!-- ===== SEÇÃO: INÍCIO ===== -->
+  <div id="sec-inicio" class="section active">
+
+    <div class="header">
+      <div class="header-tagline">Apoio à recuperação</div>
+      <h1>Só por <span>hoje</span></h1>
+    </div>
+
+    <div class="offline-badge">
+      <div class="offline-dot"></div>
+      Funciona offline
+    </div>
+
+    <div class="frase-card">
+      <div class="frase-label">Frase do dia</div>
+      <div id="fraseDia">Carregando...</div>
+    </div>
+
+    <div class="contador-section">
+      <div class="nome-display" id="nomeDisplay">—</div>
+      <div id="contador">0</div>
+      <div class="contador-label">dias limpo</div>
+      <div class="stats-detail">
+        <div class="stat-item">
+          <div class="stat-num" id="statSemanas">0</div>
+          <div class="stat-label">semanas</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="statMeses">0</div>
+          <div class="stat-label">meses</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="statAnos">0</div>
+          <div class="stat-label">anos</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="proximaMeta" class="proxima-meta">
+      <div class="meta-header">
+        <span class="meta-texto" id="metaTexto">Próxima meta</span>
+        <span class="meta-dias" id="metaDias"></span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <button class="btn-ajuda" onclick="abrirModal()">
+      🆘 Preciso de ajuda agora
+    </button>
+
+    <!-- Conquistas -->
+    <div class="conquistas-card">
+      <h3>Conquistas</h3>
+      <div class="medalhas-grid" id="medalhas"></div>
+    </div>
+
+    <!-- Histórico -->
+    <div id="historico" class="historico-card">
+      <h3>Histórico</h3>
+      <div id="histContent"></div>
+    </div>
+
+  </div>
+
+  <!-- ===== SEÇÃO: CONFIGURAR ===== -->
+  <div id="sec-config" class="section">
+
+    <div class="header">
+      <div class="header-tagline">Seu progresso</div>
+      <h1>Con<span>figurar</span></h1>
+    </div>
+
+    <div class="form-card">
+      <h3>Dados pessoais</h3>
+
+      <div class="input-group">
+        <label>Seu nome (ou apelido)</label>
+        <input type="text" id="nome" placeholder="Ex: João">
+      </div>
+      <div class="input-group">
+        <label>Data que ficou limpo</label>
+        <input type="text" id="data" placeholder="D/M/AA ou DD/MM/AAAA">
+      </div>
+
+      <button class="btn btn-primary" onclick="calcular()">✓ Salvar e calcular</button>
+      <button class="btn btn-secondary" onclick="reiniciarHoje()">↺ Recomeçar hoje (caso tenha recaído)</button>
+      <button class="btn btn-frase" onclick="fraseMotivacional()">✦ Frase motivacional</button>
+    </div>
+
+    <div class="info-card">
+      <h4>🔒 Privacidade garantida</h4>
+      <p>Todos os dados ficam apenas no seu dispositivo. Nenhuma informação é enviada para servidores. Você tem controle total.</p>
+    </div>
+
+    <div class="info-card">
+      <h4>📱 Instale no celular</h4>
+      <p>No seu navegador, toque em "Compartilhar" → "Adicionar à Tela de Início" para usar como aplicativo, mesmo sem internet.</p>
+    </div>
+
+  </div>
+
+  <!-- ===== SEÇÃO: DIÁRIO ===== -->
+  <div id="sec-diario" class="section">
+
+    <div class="header">
+      <div class="header-tagline">Como você está?</div>
+      <h1>Diário <span>emocional</span></h1>
+    </div>
+
+    <div class="form-card humor-section">
+      <h3>Humor de hoje</h3>
+      <div class="humor-grid">
+        <button class="humor-btn" data-humor="😄" onclick="selecionarHumor(this)">😄<span>Ótimo</span></button>
+        <button class="humor-btn" data-humor="🙂" onclick="selecionarHumor(this)">🙂<span>Bem</span></button>
+        <button class="humor-btn" data-humor="😐" onclick="selecionarHumor(this)">😐<span>Neutro</span></button>
+        <button class="humor-btn" data-humor="😔" onclick="selecionarHumor(this)">😔<span>Triste</span></button>
+        <button class="humor-btn" data-humor="😰" onclick="selecionarHumor(this)">😰<span>Difícil</span></button>
+      </div>
+
+      <div class="input-group">
+        <label>Nota rápida (opcional)</label>
+        <input type="text" id="notaDiario" placeholder="Como foi seu dia...">
+      </div>
+      <button class="btn btn-primary" onclick="salvarRegistro()">Salvar registro</button>
+    </div>
+
+    <div class="section-title">Registros recentes</div>
+    <div id="registros"></div>
+
+  </div>
+
+  <!-- ===== SEÇÃO: FRASES ===== -->
+  <div id="sec-frases" class="section">
+
+    <div class="header">
+      <div class="header-tagline">Palavras que fortalecem</div>
+      <h1>Frases de <span>força</span></h1>
+    </div>
+
+    <div class="frase-motivacional-card">
+      <div class="frase-grande" id="fraseGrande">"Um dia de cada vez."</div>
+      <div class="frase-cat" id="fraseCategoria">Presença</div>
+    </div>
+
+    <button class="btn btn-primary" onclick="novaFrase()" style="margin-bottom:16px;">↻ Nova frase</button>
+
+    <div class="section-title">Todas as categorias</div>
+
+    <div id="listaFrases"></div>
+
+  </div>
+
+</div><!-- /app -->
+
+<!-- Navegação inferior -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="irPara('inicio',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+      <polyline points="9 22 9 12 15 12 15 22"/>
+    </svg>
+    Início
+  </button>
+  <button class="nav-btn" onclick="irPara('config',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+    </svg>
+    Configurar
+  </button>
+  <button class="nav-btn" onclick="irPara('diario',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M20 14.66V20a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2h5.34"/>
+      <polygon points="18 2 22 6 12 16 8 16 8 12 18 2"/>
+    </svg>
+    Diário
+  </button>
+  <button class="nav-btn" onclick="irPara('frases',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+    </svg>
+    Frases
+  </button>
+</nav>
+
+<script>
+// ========== DADOS ==========
+
+const FRASES_DIA = [
+  {texto:"Um dia de cada vez.", cat:"Presença"},
+  {texto:"Continue. Só por hoje.", cat:"Força"},
+  {texto:"Pequenos passos constroem grandes vitórias.", cat:"Progresso"},
+  {texto:"Respire. Você está indo bem.", cat:"Calma"},
+  {texto:"A recuperação acontece agora, neste momento.", cat:"Presença"},
+  {texto:"Você já venceu dias difíceis antes.", cat:"Força"},
+  {texto:"Desistir não vai te levar onde você quer chegar.", cat:"Determinação"},
+  {texto:"Foque apenas em hoje.", cat:"Presença"},
+  {texto:"A constância vence a força.", cat:"Progresso"},
+  {texto:"Orgulhe-se de continuar.", cat:"Força"},
+  {texto:"Cada dia limpo é uma vitória real.", cat:"Conquista"},
+  {texto:"Você merece a sua própria cura.", cat:"Amor-próprio"},
+  {texto:"A dor de hoje é a força de amanhã.", cat:"Esperança"},
+  {texto:"Pedir ajuda é um ato de coragem.", cat:"Coragem"},
+  {texto:"Você não está sozinho nessa caminhada.", cat:"Apoio"},
+];
+
+const METAS = [
+  {dias:7,  icone:"⭐", texto:"1ª semana"},
+  {dias:30, icone:"🥉", texto:"1 mês"},
+  {dias:60, icone:"🥈", texto:"2 meses"},
+  {dias:90, icone:"🥇", texto:"3 meses"},
+  {dias:180,icone:"💎", texto:"6 meses"},
+  {dias:270,icone:"🏆", texto:"9 meses"},
+  {dias:365,icone:"🌟", texto:"1 ano"},
+  {dias:730,icone:"👑", texto:"2 anos"},
+];
+
+// ========== ESTADO ==========
+let humorSelecionado = null;
+
+// ========== INIT ==========
+window.onload = function(){
+  carregarFraseDia();
+  renderMedalhas(0,"");
+  carregarSalvo();
+  renderFraseAleatoria();
+  renderListaFrases();
+  renderRegistros();
+
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("sw.js");
+  }
+};
+
+// ========== NAVEGAÇÃO ==========
+function irPara(sec, btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+sec).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ========== FRASE DO DIA ==========
+function carregarFraseDia(){
+  const hoje = new Date();
+  const idx = hoje.getDate() % FRASES_DIA.length;
+  document.getElementById('fraseDia').innerText = FRASES_DIA[idx].texto;
+}
+
+// ========== MODAL AJUDA ==========
+function abrirModal(){
+  document.getElementById('modalAjuda').classList.add('open');
+}
+function fecharModal(){
+  document.getElementById('modalAjuda').classList.remove('open');
+}
+function ligar(num){
+  window.location.href = 'tel:'+num;
+}
+document.getElementById('modalAjuda').addEventListener('click', function(e){
+  if(e.target === this) fecharModal();
+});
+
+// ========== TOAST ==========
+function mostrarToast(msg, tipo=''){
+  const t = document.getElementById('toast');
+  t.innerText = msg;
+  t.className = 'toast' + (tipo ? ' '+tipo : '');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+// ========== CONVERTER DATA ==========
+function converterData(texto){
+  const regex = /^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/;
+  const match = texto.match(regex);
+  if(!match) throw "erro";
+  let dia = parseInt(match[1]);
+  let mes = parseInt(match[2]) - 1;
+  let ano = parseInt(match[3]);
+  if(ano < 100) ano += 2000;
+  return new Date(ano, mes, dia);
+}
+
+// ========== CALCULAR ==========
+function calcular(){
+  try{
+    let nome = document.getElementById('nome').value.trim();
+    if(!nome) nome = "Amigo";
+    let dataTexto = document.getElementById('data').value.trim();
+    let dataInicio = converterData(dataTexto);
+
+    let hoje = new Date();
+    hoje.setHours(0,0,0,0);
+    dataInicio.setHours(0,0,0,0);
+
+    let dias = Math.floor((hoje - dataInicio) / 86400000);
+    if(dias < 0) throw "erro";
+
+    // Salvar
+    localStorage.setItem('data', dataTexto);
+    localStorage.setItem('nome', nome);
+
+    // Atualizar UI
+    document.getElementById('nomeDisplay').innerText = nome;
+    document.getElementById('contador').innerText = dias;
+    document.getElementById('statSemanas').innerText = Math.floor(dias/7);
+    document.getElementById('statMeses').innerText = Math.floor(dias/30);
+    document.getElementById('statAnos').innerText = Math.floor(dias/365);
+
+    renderMedalhas(dias, nome);
+    atualizarProximaMeta(dias);
+    salvarHistorico(nome, dias);
+    mostrarToast('✓ Progresso atualizado!');
+
+  }catch{
+    mostrarToast('⚠ Data inválida. Use D/M/AA');
+  }
+}
+
+function carregarSalvo(){
+  const data = localStorage.getItem('data');
+  const nome = localStorage.getItem('nome');
+  if(nome){
+    document.getElementById('nome').value = nome;
+    document.getElementById('nomeDisplay').innerText = nome;
+  }
+  if(data){
+    document.getElementById('data').value = data;
+    calcular();
+  }
+  renderHistorico();
+}
+
+function reiniciarHoje(){
+  if(!confirm('Tem certeza? O importante é recomeçar. ❤')) return;
+  const hoje = new Date();
+  const texto = `${hoje.getDate()}/${hoje.getMonth()+1}/${hoje.getFullYear()}`;
+  document.getElementById('data').value = texto;
+  calcular();
+  mostrarToast('💙 Recomeço registrado. Você consegue!');
+}
+
+// ========== PRÓXIMA META ==========
+function atualizarProximaMeta(dias){
+  const el = document.getElementById('proximaMeta');
+  let metaAnterior = 0;
+  let proximaMeta = null;
+
+  for(const m of METAS){
+    if(dias < m.dias){
+      proximaMeta = m;
+      break;
+    }
+    metaAnterior = m.dias;
+  }
+
+  if(proximaMeta){
+    el.classList.add('visible');
+    const faltam = proximaMeta.dias - dias;
+    const pct = Math.min(100, Math.round(((dias - metaAnterior) / (proximaMeta.dias - metaAnterior)) * 100));
+    document.getElementById('metaTexto').innerText = `${proximaMeta.icone} Próxima: ${proximaMeta.texto} (faltam ${faltam} dia${faltam!==1?'s':''})`;
+    document.getElementById('progressFill').style.width = pct + '%';
+    if(faltam <= 7){
+      mostrarToast(`🎯 Faltam só ${faltam} dia${faltam!==1?'s':''} para ${proximaMeta.texto}!`, 'gold');
+    }
+  } else {
+    el.classList.remove('visible');
+  }
+}
+
+// ========== MEDALHAS ==========
+function renderMedalhas(dias, nome){
+  const chave = 'conquistas_' + nome;
+  let salvas = JSON.parse(localStorage.getItem(chave) || '[]');
+  let html = '';
+  let novasConquistas = [];
+
+  METAS.forEach(meta => {
+    if(dias >= meta.dias){
+      if(!salvas.includes(meta.texto)){
+        salvas.push(meta.texto);
+        novasConquistas.push(meta);
+        html += `<div class="medalha nova"><span class="m-icon">${meta.icone}</span><span class="m-texto">${meta.texto}</span></div>`;
+      } else {
+        html += `<div class="medalha ok"><span class="m-icon">${meta.icone}</span><span class="m-texto">${meta.texto}</span></div>`;
+      }
+    } else {
+      html += `<div class="medalha"><span class="m-icon">${meta.icone}</span><span class="m-texto">${meta.texto}</span></div>`;
+    }
+  });
+
+  if(nome) localStorage.setItem(chave, JSON.stringify(salvas));
+  document.getElementById('medalhas').innerHTML = html;
+
+  if(novasConquistas.length > 0){
+    setTimeout(()=>{
+      mostrarToast(`🏆 Conquista: ${novasConquistas[0].texto}!`, 'gold');
+    }, 600);
+  }
+}
+
+// ========== HISTÓRICO ==========
+function salvarHistorico(nome, dias){
+  let hist = JSON.parse(localStorage.getItem('historico') || '{}');
+  hist[nome] = Math.max(hist[nome] || 0, dias);
+  localStorage.setItem('historico', JSON.stringify(hist));
+  renderHistorico();
+}
+
+function renderHistorico(){
+  let hist = JSON.parse(localStorage.getItem('historico') || '{}');
+  const keys = Object.keys(hist);
+  if(keys.length === 0) return;
+
+  const el = document.getElementById('historico');
+  el.classList.add('visible');
+
+  let html = '';
+  keys.forEach(pessoa => {
+    html += `<div class="hist-item">
+      <span class="hist-nome">${pessoa}</span>
+      <span class="hist-badge">${hist[pessoa]} dias</span>
+    </div>`;
+  });
+  document.getElementById('histContent').innerHTML = html;
+}
+
+// ========== FRASE MOTIVACIONAL ==========
+function fraseMotivacional(){
+  const f = FRASES_DIA[Math.floor(Math.random() * FRASES_DIA.length)];
+  alert(`"${f.texto}"\n— ${f.cat}`);
+}
+
+// ========== DIÁRIO EMOCIONAL ==========
+function selecionarHumor(btn){
+  document.querySelectorAll('.humor-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  humorSelecionado = btn.dataset.humor;
+}
+
+function salvarRegistro(){
+  if(!humorSelecionado){
+    mostrarToast('⚠ Selecione como está se sentindo');
+    return;
+  }
+  const nota = document.getElementById('notaDiario').value.trim();
+  const hoje = new Date();
+  const registro = {
+    emoji: humorSelecionado,
+    nota: nota || '',
+    data: hoje.toLocaleDateString('pt-BR'),
+    hora: hoje.toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'}),
+    ts: Date.now()
+  };
+
+  let registros = JSON.parse(localStorage.getItem('registros') || '[]');
+  registros.unshift(registro);
+  if(registros.length > 30) registros = registros.slice(0,30); // máx 30 registros
+  localStorage.setItem('registros', JSON.stringify(registros));
+
+  document.querySelectorAll('.humor-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('notaDiario').value = '';
+  humorSelecionado = null;
+
+  mostrarToast('✓ Registro salvo!');
+  renderRegistros();
+}
+
+function renderRegistros(){
+  const registros = JSON.parse(localStorage.getItem('registros') || '[]');
+  const el = document.getElementById('registros');
+  if(registros.length === 0){
+    el.innerHTML = '<p style="color:var(--muted);font-size:14px;text-align:center;padding:20px 0;">Nenhum registro ainda.<br>Como você está hoje?</p>';
+    return;
+  }
+  el.innerHTML = registros.slice(0,7).map(r => `
+    <div class="registro-item">
+      <div class="reg-emoji">${r.emoji}</div>
+      <div class="reg-info">
+        <div class="reg-data">${r.data} às ${r.hora}</div>
+        ${r.nota ? `<div class="reg-nota">${r.nota}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ========== FRASES ==========
+const FRASES_CATS = {
+  "Presença": [
+    "Um dia de cada vez.",
+    "Foque apenas no momento presente.",
+    "A recuperação acontece agora.",
+  ],
+  "Força": [
+    "Você já venceu dias difíceis antes.",
+    "Continue. Só por hoje.",
+    "Você é mais forte do que essa vontade.",
+  ],
+  "Esperança": [
+    "A dor de hoje é a força de amanhã.",
+    "Cada amanhecer é uma nova chance.",
+    "Existe um futuro esperando por você.",
+  ],
+  "Amor-próprio": [
+    "Você merece a sua própria cura.",
+    "Cuidar de si mesmo é o ato mais corajoso.",
+    "Você vale o esforço de continuar.",
+  ],
+  "Apoio": [
+    "Você não está sozinho nessa caminhada.",
+    "Pedir ajuda é um ato de coragem.",
+    "Existem pessoas torcendo por você.",
+  ],
+};
+
+let fraseAtualIdx = 0;
+let todasFrases = Object.values(FRASES_CATS).flat();
+
+function renderFraseAleatoria(){
+  const f = todasFrases[Math.floor(Math.random() * todasFrases.length)];
+  document.getElementById('fraseGrande').innerText = `"${f}"`;
+  const cat = Object.keys(FRASES_CATS).find(k => FRASES_CATS[k].includes(f)) || '';
+  document.getElementById('fraseCategoria').innerText = cat;
+}
+
+function novaFrase(){
+  renderFraseAleatoria();
+}
+
+function renderListaFrases(){
+  const el = document.getElementById('listaFrases');
+  let html = '';
+  Object.keys(FRASES_CATS).forEach(cat => {
+    html += `<div class="conquistas-card" style="margin-bottom:12px;">
+      <h3>${cat}</h3>`;
+    FRASES_CATS[cat].forEach(f => {
+      html += `<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--muted);font-style:italic;">"${f}"</div>`;
+    });
+    html += '</div>';
+  });
+  el.innerHTML = html;
+}
+</script>
+</body>
+</html>

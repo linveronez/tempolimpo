@@ -1,0 +1,26 @@
+{
+  "name": "Só por hoje",
+  "short_name": "SóHoje",
+  "description": "Apoio motivacional para pessoas em recuperação da dependência química.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0f1e",
+  "theme_color": "#0a0f1e",
+  "lang": "pt-BR",
+  "categories": ["health", "lifestyle"],
+  "icons": [
+    {
+      "src": "192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
