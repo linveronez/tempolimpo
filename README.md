@@ -6,18 +6,38 @@
 
 ---
 
+## 🚧 Status do Projeto
+
+> Projeto funcional em fase acadêmica de extensão universitária.
+
+- **Versão atual:** v1.0
+- **Status:** MVP concluído
+- **Tipo:** Projeto de Extensão Universitária — Área de Saúde Mental e Tecnologia Social
+
+---
+
 ## 📋 Sumário
 
 - [Sobre o Projeto](#sobre-o-projeto)
+- [Status do Projeto](#-status-do-projeto)
 - [Funcionalidades](#funcionalidades)
+- [Requisitos Funcionais](#-requisitos-funcionais)
+- [Requisitos Não Funcionais](#️-requisitos-não-funcionais)
+- [Objetivos Técnicos](#-objetivos-técnicos)
 - [Tecnologias Utilizadas](#tecnologias-utilizadas)
 - [Como Instalar](#como-instalar)
 - [Como Usar](#como-usar)
 - [Privacidade](#privacidade)
+- [Segurança e Ética](#-segurança-e-ética)
+- [Limitações](#️-limitações)
 - [Notificações](#notificações)
+- [Arquitetura de Dados](#arquitetura-de-dados-localstorage)
 - [Estrutura do Projeto](#estrutura-do-projeto)
+- [Roadmap Futuro](#️-roadmap-futuro)
+- [Screenshots](#-screenshots)
 - [Contribuindo](#contribuindo)
 - [Contexto Acadêmico](#contexto-acadêmico)
+- [Contatos de Emergência](#contatos-de-emergência-integrados)
 - [Licença](#licença)
 
 ---
@@ -80,6 +100,49 @@ Um app instalável no celular, totalmente offline, que combina:
 - Botão de recomeço (caso tenha recaído)
 - Configuração de notificações diárias e alertas de marco
 - Horário personalizável para lembrete
+
+---
+
+## 📌 Requisitos Funcionais
+
+| ID | Requisito |
+|----|-----------|
+| RF01 | O sistema deve calcular automaticamente os dias de sobriedade a partir da data configurada. |
+| RF02 | O sistema deve armazenar todos os dados localmente no dispositivo do usuário. |
+| RF03 | O usuário deve conseguir registrar anotações emocionais diárias no diário. |
+| RF04 | O sistema deve funcionar completamente offline após a primeira instalação. |
+| RF05 | O sistema deve exibir frases motivacionais rotativas ao usuário. |
+| RF06 | O sistema deve permitir redefinir a contagem em caso de recaída. |
+| RF07 | O sistema deve disponibilizar acesso rápido a contatos de apoio emocional e emergência. |
+| RF08 | O sistema deve registrar e exibir conquistas ao atingir marcos de sobriedade. |
+| RF09 | O usuário deve poder criar e acompanhar metas pessoais de comportamento. |
+| RF10 | O sistema deve enviar notificações de lembrete diário (quando autorizado). |
+
+---
+
+## ⚙️ Requisitos Não Funcionais
+
+| ID | Requisito |
+|----|-----------|
+| RNF01 | A interface deve ser responsiva e funcionar bem em dispositivos móveis e desktop. |
+| RNF02 | O aplicativo deve operar em modo offline após instalação como PWA. |
+| RNF03 | O sistema deve ter baixo consumo de recursos (HTML/CSS/JS puro, sem frameworks). |
+| RNF04 | A navegação deve ser simples e intuitiva, acessível a usuários sem conhecimento técnico. |
+| RNF05 | O app deve ser compatível com Android (Chrome), iPhone (Safari 16.4+) e Desktop. |
+| RNF06 | Todos os dados devem ser armazenados localmente, sem envio a servidores externos. |
+| RNF07 | O tempo de carregamento inicial deve ser inferior a 3 segundos em conexões 3G. |
+
+---
+
+## 🎯 Objetivos Técnicos
+
+- Desenvolver uma aplicação web progressiva (PWA) instalável em dispositivos móveis
+- Aplicar armazenamento local com `localStorage` para persistência de dados sem backend
+- Implementar funcionamento offline com Service Worker e cache de recursos
+- Trabalhar responsividade mobile-first com CSS puro
+- Aplicar conceitos de UX/UI acessível voltados a um público vulnerável
+- Utilizar JavaScript puro (Vanilla JS) sem frameworks externos
+- Demonstrar domínio de APIs nativas do navegador: Notifications API, Canvas API, Web App Manifest
 
 ---
 
@@ -151,6 +214,32 @@ Essa decisão é intencional e ética: pessoas em recuperação têm direito a p
 
 ---
 
+## 🔒 Segurança e Ética
+
+O projeto foi desenvolvido priorizando:
+
+- **Privacidade do usuário** — nenhum dado sensível trafega pela rede
+- **Anonimato** — não há cadastro, login ou identificação pessoal obrigatória
+- **Armazenamento local** — todos os dados ficam no dispositivo do usuário
+- **Ausência de coleta de dados sensíveis** — sem analytics ou rastreamento
+- **Ausência de monetização** — app gratuito, sem anúncios, sem venda de dados
+
+> ⚠️ A aplicação **não realiza diagnósticos, prescrições ou acompanhamento clínico**. Seu objetivo é exclusivamente motivacional e organizacional. Não substitui tratamento médico ou psicológico.
+
+---
+
+## ⚠️ Limitações
+
+- O aplicativo **não substitui** tratamento médico, psicológico ou acompanhamento especializado.
+- **Não possui sincronização em nuvem** — os dados existem apenas no dispositivo onde foram inseridos.
+- **Os dados podem ser perdidos** ao limpar os dados do navegador ou desinstalar o app.
+- **Não há autenticação ou login** — qualquer pessoa com acesso ao dispositivo pode ver os dados.
+- **Não há integração** com sistemas hospitalares, CAPS ou outros serviços de saúde.
+- As **notificações push com agendamento preciso** dependem do sistema operacional e não são garantidas em todos os dispositivos.
+- **Periodic Background Sync** (para notificações em segundo plano) não é suportado por todos os navegadores.
+
+---
+
 ## Notificações
 
 O app suporta notificações nativas via Web Notifications API:
@@ -159,6 +248,20 @@ O app suporta notificações nativas via Web Notifications API:
 - **Marco de conquista** — aviso imediato ao atingir um novo marco de dias
 
 > **Nota técnica:** notificações push com agendamento preciso requerem que o app esteja instalado (PWA) e que o navegador/SO permita execução em segundo plano. Em dispositivos Android com Chrome, o Service Worker gerencia o envio. Em iOS, a partir do iOS 16.4, notificações de PWA são suportadas no Safari.
+
+---
+
+## Arquitetura de Dados (localStorage)
+
+| Chave | Conteúdo |
+|---|---|
+| `nome` | Nome/apelido do usuário |
+| `data` | Data de início da sobriedade |
+| `historico` | Objeto `{nome: melhor_dias}` |
+| `conquistas_{nome}` | Array de conquistas desbloqueadas |
+| `registros` | Array de registros do diário (max 50) |
+| `metas_pessoais` | Array de metas com streaks e histórico |
+| `notif_prefs` | Preferências de notificação |
 
 ---
 
@@ -178,30 +281,37 @@ A escolha por um **arquivo único** (`index.html`) é proposital: facilita a dis
 
 ---
 
-## Arquitetura de Dados (localStorage)
+## 🛣️ Roadmap Futuro
 
-| Chave | Conteúdo |
-|---|---|
-| `nome` | Nome/apelido do usuário |
-| `data` | Data de início da sobriedade |
-| `historico` | Objeto `{nome: melhor_dias}` |
-| `conquistas_{nome}` | Array de conquistas desbloqueadas |
-| `registros` | Array de registros do diário (max 50) |
-| `metas_pessoais` | Array de metas com streaks e histórico |
-| `notif_prefs` | Preferências de notificação |
+- Backup em nuvem opcional (com consentimento explícito do usuário)
+- Exportação de relatórios em PDF
+- Modo claro (light theme)
+- Mais categorias emocionais no diário
+- Integração com grupos de apoio online
+- Estatísticas avançadas de progresso
+- Versão em espanhol e inglês
+- Acessibilidade aprimorada (WCAG 2.1)
+
+---
+
+## 📸 Screenshots
+
+> *Screenshots a serem adicionados após registro das telas principais do aplicativo.*
+
+### Tela Inicial
+![alt text](Contador.jpeg)
+
+### Diário Emocional
+![alt text](image.png)
+
+### Metas Pessoais
+![alt text](Metas.jpeg)
 
 ---
 
 ## Contribuindo
 
 Este é um projeto de extensão acadêmica com código aberto para fins educacionais e sociais.
-
-### Sugestões de melhoria
-- Exportação de dados em PDF
-- Modo claro (light theme)
-- Mais categorias no diário ("hoje eu...")
-- Integração com grupos de apoio online
-- Versão em espanhol e inglês
 
 ### Para contribuir
 1. Faça um fork do repositório
@@ -213,9 +323,9 @@ Este é um projeto de extensão acadêmica com código aberto para fins educacio
 
 ## Contexto Acadêmico
 
-**Projeto:** Só por Hoje — Aplicativo de Apoio à Recuperação  
-**Tipo:** Projeto de Extensão Universitária  
-**Área:** Saúde Mental, Tecnologia Social, Desenvolvimento Web  
+**Projeto:** Só por Hoje — Aplicativo de Apoio à Recuperação
+**Tipo:** Projeto de Extensão Universitária
+**Área:** Saúde Mental, Tecnologia Social, Desenvolvimento Web
 **Público-alvo:** Pessoas em recuperação da dependência química e do álcool
 
 ### Objetivos do Projeto de Extensão
@@ -248,8 +358,6 @@ Segundo o relatório do IBGE (2019), aproximadamente 3,3% da população brasile
 ---
 
 ## Contatos de Emergência Integrados
-
-O app inclui acesso rápido a:
 
 | Serviço | Contato | Disponibilidade |
 |---|---|---|
